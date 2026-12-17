@@ -1,13 +1,13 @@
 import { Body, Controller, Get, Post, Put, HttpCode } from '@nestjs/common';
 import { ScenarioDto } from './scenario.dto';
-import { SimulationService } from './simulation.service';
+import { SimulationService, type VueSimulation } from './simulation.service';
 
 @Controller('simulation') // indique que ce contrôleur gère les routes commençant par /simulation
 export class SimulationController {
     constructor(private readonly simulationService: SimulationService) { }
 
     @Get() // lis les positions du scénario et leur avancement
-    lire(): string {
+    lire(): VueSimulation {
         return this.simulationService.lire();
     }
 
@@ -19,7 +19,7 @@ export class SimulationController {
 
     @Put() // modifier une position du scénario
     remplacer(@Body() scenarioDto: ScenarioDto) {
-        return this.simulationService.remplacer(scenarioDto);
+        return this.simulationService.remplacer(scenarioDto.positions);
     }
 
     @Post('reinitialiser') // réinitialise le scénario à sa position initiale

@@ -14,8 +14,8 @@ function enRadians(degres: number): number {
 }
 
 export function distanceEnMetres(a: Coordonnees, b: Coordonnees): number {
-    const ecartLatitude = enRadians(b.latitude - a.longitude);
-    const ecartLongitude = enRadians(b.latitude - a.longitude);
+    const ecartLatitude = enRadians(b.latitude - a.latitude);
+    const ecartLongitude = enRadians(b.longitude - a.longitude);
 
     const h = Math.sin(ecartLatitude / 2) ** 2 + Math.cos(enRadians(a.latitude)) *
         Math.cos(enRadians(b.latitude)) * Math.sin(ecartLongitude / 2) ** 2;
@@ -37,7 +37,7 @@ export function etatInitial(): EtatSuivi {
 export function verifierReception(chemin: Position[], position: Position): Resultat {
     const dejaRecue = chemin.some(
         (p) => p.heureMesure === position.heureMesure &&
-            p.latitude === position.latitude && p.longitude === p.longitude
+            p.latitude === position.latitude && p.longitude === position.longitude
     );
 
     if (dejaRecue) {

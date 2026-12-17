@@ -15,7 +15,7 @@ function jouer(points: readonly Position[]) {
     return { etat, etapes };
 }
 
-const position = (latitude: number, heureMesure: '19:30:00'): Position => ({
+const position = (latitude: number, heureMesure = '19:30:00'): Position => ({
     latitude,
     longitude: 3.0600,
     heureMesure,
@@ -29,11 +29,11 @@ describe('tableau du sujet', () => {
         assert.deepEqual(etapes.map((e) => `${e.resultat} ${e.statut}`),
             [
                 'ACCEPTEE SUR_PLACE',
-                'ACCEPTEE EN_PLACE',
+                'ACCEPTEE EN_ROUTE',
                 'ACCEPTEE ARRIVE_BIENTOT',
                 'DOUBLON ARRIVE_BIENTOT',
                 'EN_RETARD ARRIVE_BIENTOT',
-                'ACCEPTEE ARRIVE_BIENTOT', // hors de la zone mais on recule pas sur la carte
+                'ACCEPTEE ARRIVE_BIENTOT',
                 'ACCEPTEE ARRIVE_BIENTOT',
                 'ACCEPTEE ARRIVE_BIENTOT',
             ],
@@ -68,12 +68,12 @@ describe('seuils', () => {
 
     });
 
-    it('calcul la distance entre la prise en charge et l\'hôpital', () => {
+    it('calcule la distance entre la prise en charge et l\'hôpital', () => {
         assert.equal(Math.round(distanceEnMetres(PRISE_EN_CHARGE, HOPITAL)), 2224);
     });
 
     it('ne recule pas si le patient revient au point de départ', () => {
-        const points = [position(50.635, '19:31:00'), position(50, 63, '19:32:00')];
+        const points = [position(50.635, '19:31:00'), position(50.63, '19:32:00')];
         assert.equal(jouer(points).etat.statut, 'EN_ROUTE');
     });
 });

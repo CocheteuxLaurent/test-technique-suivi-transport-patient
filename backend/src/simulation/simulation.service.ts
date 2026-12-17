@@ -34,15 +34,14 @@ export class SimulationService {
         return this.lire();
     }
 
-    remplacer(): VueSimulation {
-        this.resultats = [];
-        this.suivi.reinitialiser();
-        return this.lire();
+    remplacer(points: Position[]): VueSimulation {
+        this.points = points.map((p) => ({ ...p }));
+        return this.reinitialiser();
     }
 
     reinitialiser(): VueSimulation {
         this.resultats = [];
-        this.suivi.renitialiser();
+        this.suiviService.reinitialiser();
         return this.lire();
     }
 }

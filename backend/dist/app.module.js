@@ -8,16 +8,18 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
-const app_controller_1 = require("./app.controller");
-const app_service_1 = require("./app.service");
+const simulation_controller_js_1 = require("./simulation/simulation.controller.js");
+const simulation_service_js_1 = require("./simulation/simulation.service.js");
+const suivi_controller_1 = require("./suivi/suivi.controller");
+const suivi_service_1 = require("./suivi/suivi.service");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
         imports: [],
-        controllers: [app_controller_1.AppController],
-        providers: [app_service_1.AppService],
+        controllers: [suivi_controller_1.SuiviController, simulation_controller_js_1.SimulationController],
+        providers: [suivi_service_1.SuiviService, simulation_service_js_1.SimulationService],
     })
 ], AppModule);
 //# sourceMappingURL=app.module.js.map
