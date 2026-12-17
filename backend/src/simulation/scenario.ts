@@ -11,7 +11,7 @@ function point(heureReception: string, heureMesure: string, latitude: number, lo
 
 export const SCENARIO_INITIAL: readonly Position[] = [
     //readonly pour que le scénario initial ne soit pas modifié
-    point('19:30:10', '19:30:10', 50.6300, 3.0600),
+    point('19:30:10', '19:30:00', 50.6300, 3.0600),
     point('19:32:10', '19:32:00', 50.6350, 3.0600),
     point('19:35:10', '19:35:00', 50.6420, 3.0600),
     point('19:35:10', '19:35:00', 50.6420, 3.0600), // mesure en doublon

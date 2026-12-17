@@ -6,32 +6,22 @@ Le front est en Angular et le back en NestJS. Tout est gardé en mémoire, il n'
 
 ## Lancer la démonstration
 
-Il faut Node.js 24, et deux terminaux ouverts à la racine du projet.
-
-Terminal 1, le back :
+Il faut Docker Desktop, démarré. À la racine du projet :
 
 ```bash
-cd backend
-npm ci
-npm run start:dev
+docker compose up --build
 ```
 
-Terminal 2, le front :
-
-```bash
-cd frontend
-npm ci
-npm start
-```
+Le premier lancement prend une ou deux minutes.
 
 ## Les adresses à ouvrir
 
-- http://localhost:4200 : l'écran du médecin et la simulation, sur la même page
-- http://localhost:3000/api/suivi : l'état actuel renvoyé par le back
+- http://localhost:8080 : l'écran du médecin et la simulation, sur la même page
+- http://localhost:8080/api/suivi : l'état actuel renvoyé par le back
 
 ## Rejouer le trajet
 
-1. Ouvrir http://localhost:4200.
+1. Ouvrir http://localhost:8080.
 2. Cliquer sur "Réception suivante" et regarder le résultat après chaque clic.
 3. "Réinitialiser" revient au début.
 
@@ -50,21 +40,19 @@ Pour changer les points du trajet, modifier les cases du tableau puis cliquer su
 
 ## Arrêter et repartir d'un état vide
 
-Faire `Ctrl+C` dans les deux terminaux. Comme tout est en mémoire, rien n'est conservé.
-
-Pour relancer :
+Faire `Ctrl+C` dans le terminal, puis :
 
 ```bash
-cd backend
-npm run start:dev
+docker compose down
 ```
+
+Pour repartir :
 
 ```bash
-cd frontend
-npm start
+docker compose up
 ```
 
-L'écran est de nouveau vide et les huit points d'origine reviennent.
+Comme tout est en mémoire, l'écran est de nouveau vide et les huit points d'origine reviennent.
 
 ## Mes règles
 
