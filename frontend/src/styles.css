@@ -1,1 +1,113 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-family: system-ui, sans-serif;
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 512px), 1fr));
+    gap: 16px;
+    padding: 16px;
+    align-items: start;
+}
+
+section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+h1,
+h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+.statut {
+    margin: 8px 0 0;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.discret {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.alerte {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.notification {
+    background: #fef3c7;
+    border: 2px solid #d97706;
+}
+
+.hors-ligne {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 12px 0;
+}
+
+button {
+    padding: 9px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+}
+
+button.principal {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.defilement {
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th,
+td {
+    padding: 5px 4px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td input {
+    width: 88px;
+    padding: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+}
+
+tr.jouee {
+    background: #eff6ff;
+}

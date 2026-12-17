@@ -1,0 +1,58 @@
+<section>
+    <h2>
+        Simulation du bracelet
+    </h2>
+
+    <div class="actions">
+        <button class="principal" (click)="suivant()"
+            [disabled]="enCours() || modifie() || !vue() || vue()!.resultat.length >= vue()!.points.length">Réception
+            suivante
+        </button>
+        <button (click)="reinitialiser()" [disabled]="enCours()">Réinitialiser</button>
+        @if (vue(); as actuelle) {
+        <span class="discret">{{actuelle.resultat.length}} / {{actuelle.points.length}} jouées</span>
+        }
+    </div>
+
+    @if (erreur()) {
+    <p class="alerte hors ligne" role="alert">{{erreur()}}</p>
+    }
+
+    <div class="defilement">
+        <table>
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Reçue</th>
+                    <th>Mesurée</th>
+                    <th>Latitude</th>
+                    <th>Longitude</th>
+                    <th>Résultat</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (point of brouillon(); track $index; let i = $index) {
+                <tr [class.jouee]="i<(vue()?.resultat?.length ?? 0)">
+                    <td>{{i+1}}</td>
+                    <td><input aria-label="Heure de réception" [(ngModel)]="point.heureReception"
+                            (ngModelChange)="modifie.set(true)"></td>
+                    <td><input aria-label="Heure de mesure" [(ngModel)]="point.heureMesure"
+                            (ngModelChange)="modifie.set(true)"></td>
+                    <td><input aria-label="Latitude" type="number" step="0.0005" [(ngModel)]="point.latitude"
+                            (ngModelChange)="modifie.set(true)"></td>
+                    <td><input aria-label="Longitude" type="number" step="0.0005" [(ngModel)]="point.longitude"
+                            (ngModelChange)="modifie.set(true)"></td>
+                    <td> {{vue()?.resultat?.[i] ? libelles[vue()!.resultat[i]!] : ''}}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (modifie()) {
+    <div class="actions">
+        <button class="principal" (click)="appliquer()" [disabled]="enCours()"> Appliquer et reccomencer</button>
+        <button (click)="annuler()">Annuler</button>
+    </div>
+    }
+</section>

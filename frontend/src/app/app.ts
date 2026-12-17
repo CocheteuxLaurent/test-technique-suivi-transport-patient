@@ -1,21 +1,16 @@
-import { Component, signal, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Component } from '@angular/core';
+import { VueMedecin } from './medecin/vue-medecin';
+import { PanneauSimulateur } from './simulateur/panneau-simulateur';
 
 @Component({
-  imports: [],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  imports: [VueMedecin, PanneauSimulateur],
+  template: `
+    <main>
+      <app-vue-medecin />
+      <app-panneau-simulateur />
+    </main>
+    `
 })
-export class App {
-  protected readonly title = signal('frontend');
-  protected readonly message = signal('...');
 
-  constructor() {
-    inject(HttpClient)
-      .get('/api', { responseType: 'text' })
-      .subscribe(
-        (text) => this.message.set(text),
-      )
-  }
-}
+export class App { };
