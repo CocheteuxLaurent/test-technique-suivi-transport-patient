@@ -20,6 +20,6 @@ export class SimulationService {
     }
 
     remplacer(points: Position[]) {
-        return this.http.put<VueSimulation>(this.url, { points });
+        return this.http.put<VueSimulation>(this.url, { positions: points });
     }
 }

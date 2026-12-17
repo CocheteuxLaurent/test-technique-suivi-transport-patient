@@ -15,7 +15,7 @@
     </div>
 
     @if (erreur()) {
-    <p class="alerte hors ligne" role="alert">{{erreur()}}</p>
+    <p class="alerte hors-ligne" role="alert">{{ erreur() }}</p>
     }
 
     <div class="defilement">
@@ -51,7 +51,7 @@
 
     @if (modifie()) {
     <div class="actions">
-        <button class="principal" (click)="appliquer()" [disabled]="enCours()"> Appliquer et reccomencer</button>
+        <button class="principal" (click)="appliquer()" [disabled]="enCours()"> Appliquer et recommencer </button>
         <button (click)="annuler()">Annuler</button>
     </div>
     }

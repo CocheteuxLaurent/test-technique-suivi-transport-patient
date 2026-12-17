@@ -13,4 +13,4 @@ import { PanneauSimulateur } from './simulateur/panneau-simulateur';
     `
 })
 
-export class App { };
+export class App { }

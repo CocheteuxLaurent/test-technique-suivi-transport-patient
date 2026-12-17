@@ -5,7 +5,6 @@ import type { Observable } from "rxjs";
 import type { Position, Resultat, VueSimulation } from "../services/modeles";
 import { SimulationService } from "../services/simulation.service";
 import { SuiviService } from "../services/suivi.service";
-import { isArrayLike } from "rxjs/internal/util/isArrayLike";
 
 const LIBELLES: Record<Resultat, string> = {
     ACCEPTEE: 'Acceptée',

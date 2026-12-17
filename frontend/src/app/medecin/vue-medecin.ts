@@ -19,20 +19,20 @@ const LIBELLES: Record<Statut, string> = {
 
             @if (!suivi.connecte()) {
                 <p class="alerte hors-ligne" role="alert" >
-                    Connexion au serveur perdue: la position affichée peut ne plus être à jour. 
+                    Connexion au serveur perdue : la position affichée peut ne plus être à jour. 
                 </p>
             }
             @if (suivi.etat(); as etat) {
-                @if (etat.notification; as notification) {
-                    <p class="alerte notification" role="alert"><strong>{{notification.message}} </strong> (reçu à {{notification.heure}}) </p >
-                }
-        <p class="statut" > {{ libelles[etat.statut] }}</p>
-        <p class="discret" >
-                @if (derniereMesure(); as heure) {
-                    Dernière position mesurée à {{heure}}
-                } @else {
-                    Aucune position reçue
-                }
+            @if (etat.notification; as notification) {
+                <p class="alerte notification" role="alert"><strong>{{notification.message}} </strong> (reçu à {{notification.heure}}) </p>
+            }
+            <p class="statut" > {{ libelles[etat.statut] }}</p>
+            <p class="discret" >
+            @if (derniereMesure(); as heure) {
+                Dernière position mesurée à {{heure}}
+            } @else {
+                Aucune position reçue
+            }
         </p>
         <app-carte-patient [etat]="etat" />
     }
