@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Post, Sse } from "@nestjs/common";
 import { map } from 'rxjs';
-import { PositionDto } from "./position.dto.js";
-import { SuiviService } from "./suivi.service.js";
+import { PositionDto } from "./position.dto";
+import { SuiviService } from "./suivi.service";
 
 @Controller()
 export class SuiviController {

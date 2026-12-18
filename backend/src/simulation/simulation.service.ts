@@ -1,9 +1,8 @@
 import { ConflictException, Injectable } from '@nestjs/common';
 import { SuiviService } from '../suivi/suivi.service';
-import type { Position, Resultat } from '../suivi/suivi.types.js';
-import { SCENARIO_INITIAL } from './scenario.js';
+import type { Position, Resultat } from '../suivi/suivi.types';
+import { SCENARIO_INITIAL } from './scenario';
 
-// ce que le simulateur recoit
 export interface VueSimulation {
     points: Position[];
     nombreSimuler: number;
@@ -12,8 +11,8 @@ export interface VueSimulation {
 
 @Injectable()
 export class SimulationService {
-    private points: Position[] = SCENARIO_INITIAL.map((p) => ({ ...p })); // copie du scénario initial
-    private resultats: Resultat[] = []; // tableau des résultats simulés
+    private points: Position[] = SCENARIO_INITIAL.map((p) => ({ ...p }));
+    private resultats: Resultat[] = [];
 
     constructor(private readonly suiviService: SuiviService) { }
 

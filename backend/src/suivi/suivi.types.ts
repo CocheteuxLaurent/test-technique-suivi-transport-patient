@@ -1,4 +1,3 @@
-// Liste des statuts possibles pour le suivi d'un scénario
 export type Statut = 'EN_ATTENTE' | 'SUR_PLACE' | 'EN_ROUTE' | 'ARRIVE_BIENTOT';
 
 export type Resultat = 'ACCEPTEE' | 'DOUBLON' | 'EN_RETARD';

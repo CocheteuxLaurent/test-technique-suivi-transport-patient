@@ -1,4 +1,4 @@
-import type { Coordonnees } from "./suivi.types.js";
+import type { Coordonnees } from "./suivi.types";
 
 export const PRISE_EN_CHARGE: Coordonnees = { latitude: 50.6300, longitude: 3.0600 }
 export const HOPITAL: Coordonnees = { latitude: 50.6500, longitude: 3.0600 }

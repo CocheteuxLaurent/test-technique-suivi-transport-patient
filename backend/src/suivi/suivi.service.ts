@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { BehaviorSubject } from 'rxjs';
-import { appliquerReception, etatInitial } from './suivi.regles.js';
-import type { EtatSuivi, Statut, Position, Resultat } from './suivi.types.ts';
+import { appliquerReception, etatInitial } from './suivi.regles';
+import type { EtatSuivi, Statut, Position, Resultat } from './suivi.types';
 
 @Injectable()
 export class SuiviService {

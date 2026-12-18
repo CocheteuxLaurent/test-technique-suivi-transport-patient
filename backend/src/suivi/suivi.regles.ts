@@ -5,9 +5,9 @@ import {
     RAYON_APPROCHE_M,
     RAYON_DEPART_M,
 } from './suivi.constantes';
-import type { Coordonnees, EtatSuivi, Statut, Position, Resultat } from './suivi.types.js';
+import type { Coordonnees, EtatSuivi, Statut, Position, Resultat } from './suivi.types';
 
-const RAYON_TERRE_M = 6371000; // rayon de la terre en mètres
+const RAYON_TERRE_M = 6371000;
 
 function enRadians(degres: number): number {
     return (degres * Math.PI) / 180;
